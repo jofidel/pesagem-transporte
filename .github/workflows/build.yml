@@ -22,4 +22,4 @@ jobs:
           cache: maven
 
       - name: Compilar e rodar testes
-        run: mvn -B package --file pom.xml
+        run: mvn -B package clean verify -e -X -Dsurefire.useFile=false --file pom.xml
