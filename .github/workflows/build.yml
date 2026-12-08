@@ -1,0 +1,25 @@
+name: Build Java com Maven
+
+on:
+  push:
+    branches: [ "main", "sprint-122026" ]
+  pull_request:
+    branches: [ "main", "sprint-122026" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Baixar código do repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar JDK 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+          cache: maven
+
+      - name: Compilar e rodar testes
+        run: mvn -B package --file pom.xml
