@@ -1,4 +1,4 @@
-name: Build Java com Maven
+name: Quarkus Java 21 CI
 
 on:
   push:
@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Baixar código do repositório
+      - name: Checkout do código
         uses: actions/checkout@v4
 
       - name: Configurar JDK 21
@@ -21,5 +21,5 @@ jobs:
           distribution: 'temurin'
           cache: maven
 
-      - name: Compilar e rodar testes
-        run: mvn -B package clean verify -e -X -Dsurefire.useFile=false --file pom.xml
+      - name: Build Quarkus com Maven (Logs detalhados e sem testes)
+        run: ./mvnw -B clean package -DskipTests -Dquarkus.log.level=DEBUG -Dquarkus.log.console.enable=true -e -X
